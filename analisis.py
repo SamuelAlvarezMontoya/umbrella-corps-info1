@@ -157,8 +157,9 @@ def estadisticas_por_servicio():
 
 
 def analizar_mongo_telemetria_y_alertas():
-    """Calcula promedios de temperatura, CO2 y humedad de las incubadoras
-    y muestra las notas microscópicas con alertas epidemiológicas en MongoDB"""
+    """Calcula promedios de temperatura, CO2, humedad y horas de incubación de las
+    incubadoras, clasifica la velocidad de crecimiento de cada muestra según sus
+    horas de incubación y muestra las alertas epidemiológicas activas en MongoDB"""
     telemetrias = ver_telemetrias()
     notas = ver_notas()
 
@@ -169,13 +170,16 @@ def analizar_mongo_telemetria_y_alertas():
         suma_temp = 0.0
         suma_co2 = 0.0
         suma_hum = 0.0
+        suma_horas = 0.0
         fuera_rango = 0
 
         for t in telemetrias:
             temp = float(t["temperatura"])
+            horas = float(t["horas_incubacion"])
             suma_temp = suma_temp + temp
             suma_co2 = suma_co2 + float(t["co2"])
             suma_hum = suma_hum + float(t["humedad"])
+            suma_horas = suma_horas + horas
 
             if temp < 35.0 or temp > 38.0:
                 fuera_rango = fuera_rango + 1
@@ -185,9 +189,22 @@ def analizar_mongo_telemetria_y_alertas():
         print(f"Temperatura promedio: {suma_temp / total:.2f} °C")
         print(f"CO2 promedio: {suma_co2 / total:.2f} %")
         print(f"Humedad promedio: {suma_hum / total:.2f} %")
+        print(f"Horas de incubación promedio: {suma_horas / total:.2f} h")
 
         if fuera_rango > 0:
-            print(f"Aviso: {fuera_rango} lectura(s) fuera del rango estándar (35-38 °C).")
+            print(f"Aviso: {fuera_rango} lectura(s) fuera del rango estándar (35-38 °C)")
+
+        print("\nVELOCIDAD DE CRECIMIENTO POR MUESTRA:")
+        for t in telemetrias:
+            horas = float(t["horas_incubacion"])
+            if horas < 18:
+                velocidad = "Crecimiento rápido"
+            elif horas <= 36:
+                velocidad = "Crecimiento normal"
+            else:
+                velocidad = "Crecimiento lento"
+
+            print(f"   Muestra #{t['id_muestra']} | {horas:.1f} h -> {velocidad}")
 
     print("\nALERTAS EPIDEMIOLÓGICAS EN NOTAS MICROSCÓPICAS (MongoDB)\n")
     hay_alertas = False
