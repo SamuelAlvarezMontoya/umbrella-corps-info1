@@ -1,6 +1,8 @@
 from validaciones import *
 from conexion_mysql import *
 from conexion_mongo import *
+from analisis import *
+from archivos_reportes import *
 
 
 def gestionar_administradores():
@@ -204,13 +206,15 @@ def mostrar_menu_admin():
     """Menú principal del Administrador (Jefe de Laboratorio) de Umbrella Corps"""
     while True:
         print("\nMENÚ ADMINISTRADOR - UMBRELLA CORPS\n")
-        print("1. Gestionar Administradores")
-        print("2. Gestionar Usuarios / Bacteriólogos")
-        print("3. Gestionar Registros de Cultivos")
-        print("4. Gestionar Archivos de Análisis Críticos")
-        print("5. Cerrar sesión")
+        print("1. Gestionar Administradores (MySQL)")
+        print("2. Gestionar Usuarios / Bacteriólogos (MySQL)")
+        print("3. Gestionar Registros de Cultivos (MySQL)")
+        print("4. Gestionar Archivos de Análisis Críticos (MongoDB)")
+        print("5. Análisis Epidemiológico y Alertas MDR")
+        print("6. Archivos y Reportes (CSV / TXT / JSON / XML)")
+        print("7. Cerrar sesión")
 
-        opcion = pedir_entero("Selecciona una opción (1-5): ")
+        opcion = pedir_entero("Selecciona una opción (1-7): ")
 
         if opcion == 1:
             gestionar_administradores()
@@ -221,6 +225,10 @@ def mostrar_menu_admin():
         elif opcion == 4:
             gestionar_archivos_criticos()
         elif opcion == 5:
+            mostrar_menu_analisis()
+        elif opcion == 6:
+            mostrar_menu_reportes()
+        elif opcion == 7:
             print("Cerrando sesión del Administrador...")
             break
         else:

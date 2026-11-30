@@ -2,3 +2,6 @@ usuario,contrasena,rol,nombre_completo
 admin,admin123,Administrador,Samuel Alvarez
 hans,lab123,Bacteriologo,Hans
 juanpablo,lab123,Bacteriologo,Juan Pablo
+LOG,jasdfa,Desconocido,FALLIDO - 2026-11-29 23:46:32
+LOG,admin,Administrador,EXITOSO - 2026-11-29 23:46:51
+LOG,hans,Bacteriologo,EXITOSO - 2026-11-29 23:48:22

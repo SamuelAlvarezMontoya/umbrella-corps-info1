@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<orden_laboratorio>
+    <id_muestra>1</id_muestra>
+    <paciente>Carlos Mendoza</paciente>
+    <servicio>UCI</servicio>
+    <tipo_muestra>Sangre/Hemocultivo</tipo_muestra>
+    <microorganismo>Klebsiella pneumoniae</microorganismo>
+    <tincion_gram>Negativo</tincion_gram>
+</orden_laboratorio>

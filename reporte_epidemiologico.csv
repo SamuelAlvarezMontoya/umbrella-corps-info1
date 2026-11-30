@@ -1,0 +1,11 @@
+ID_Antibiograma,ID_Muestra,Paciente,Servicio,Tipo_Muestra,Microorganismo,Gram,Fecha,Antibiotico,Familia,CMI_ug_mL,Interpretacion,Es_MDR
+1,1,Carlos Mendoza,UCI,Sangre/Hemocultivo,Klebsiella pneumoniae,Negativo,2026-11-20,Meropenem,Carbapenémicos,16.0,Resistente,SI
+2,1,Carlos Mendoza,UCI,Sangre/Hemocultivo,Klebsiella pneumoniae,Negativo,2026-11-20,Ciprofloxacina,Fluoroquinolonas,8.0,Resistente,SI
+3,1,Carlos Mendoza,UCI,Sangre/Hemocultivo,Klebsiella pneumoniae,Negativo,2026-11-20,Amikacina,Aminoglucósidos,32.0,Resistente,SI
+4,1,Carlos Mendoza,UCI,Sangre/Hemocultivo,Klebsiella pneumoniae,Negativo,2026-11-20,Ceftriaxona,Cefalosporinas,16.0,Resistente,SI
+5,2,Laura Restrepo,Urgencias,Orina,Escherichia coli,Negativo,2026-11-22,Nitrofurantoina,Nitrofuranos,0.5,Sensible,NO
+6,2,Laura Restrepo,Urgencias,Orina,Escherichia coli,Negativo,2026-11-22,Ampicilina,Penicilinas,2.0,Intermedio,NO
+7,3,Andres Gomez,Hospitalización,Esputo,Staphylococcus aureus,Positivo,2026-11-25,Vancomicina,Glucopéptidos,0.5,Sensible,NO
+8,3,Andres Gomez,Hospitalización,Esputo,Staphylococcus aureus,Positivo,2026-11-25,Oxacilina,Penicilinas,8.0,Resistente,NO
+9,4,Mariana Silva,UCI,LCR,Pseudomonas aeruginosa,Negativo,2026-11-27,Cefepime,Cefalosporinas,1.0,Sensible,NO
+10,4,Mariana Silva,UCI,LCR,Pseudomonas aeruginosa,Negativo,2026-11-27,Gentamicina,Aminoglucósidos,0.5,Sensible,NO

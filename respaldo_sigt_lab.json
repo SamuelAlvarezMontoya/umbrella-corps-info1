@@ -1,0 +1,242 @@
+{
+    "fecha_respaldo": "2026-11-29 23:51:53",
+    "mysql": {
+        "pacientes": [
+            {
+                "id_paciente": 1,
+                "nombre": "Carlos Mendoza",
+                "edad": 64,
+                "servicio": "UCI"
+            },
+            {
+                "id_paciente": 2,
+                "nombre": "Laura Restrepo",
+                "edad": 32,
+                "servicio": "Urgencias"
+            },
+            {
+                "id_paciente": 3,
+                "nombre": "Andres Gomez",
+                "edad": 48,
+                "servicio": "Hospitalización"
+            },
+            {
+                "id_paciente": 4,
+                "nombre": "Mariana Silva",
+                "edad": 71,
+                "servicio": "UCI"
+            }
+        ],
+        "muestras": [
+            {
+                "id_muestra": 1,
+                "id_paciente": 1,
+                "tipo_muestra": "Sangre/Hemocultivo",
+                "microorganismo": "Klebsiella pneumoniae",
+                "tincion_gram": "Negativo",
+                "fecha": "2026-11-20"
+            },
+            {
+                "id_muestra": 2,
+                "id_paciente": 2,
+                "tipo_muestra": "Orina",
+                "microorganismo": "Escherichia coli",
+                "tincion_gram": "Negativo",
+                "fecha": "2026-11-22"
+            },
+            {
+                "id_muestra": 3,
+                "id_paciente": 3,
+                "tipo_muestra": "Esputo",
+                "microorganismo": "Staphylococcus aureus",
+                "tincion_gram": "Positivo",
+                "fecha": "2026-11-25"
+            },
+            {
+                "id_muestra": 4,
+                "id_paciente": 4,
+                "tipo_muestra": "LCR",
+                "microorganismo": "Pseudomonas aeruginosa",
+                "tincion_gram": "Negativo",
+                "fecha": "2026-11-27"
+            }
+        ],
+        "antibiogramas": [
+            {
+                "id_antibiograma": 1,
+                "id_muestra": 1,
+                "antibiotico": "Meropenem",
+                "familia": "Carbapenémicos",
+                "cmi": 16.0,
+                "interpretacion": "Resistente"
+            },
+            {
+                "id_antibiograma": 2,
+                "id_muestra": 1,
+                "antibiotico": "Ciprofloxacina",
+                "familia": "Fluoroquinolonas",
+                "cmi": 8.0,
+                "interpretacion": "Resistente"
+            },
+            {
+                "id_antibiograma": 3,
+                "id_muestra": 1,
+                "antibiotico": "Amikacina",
+                "familia": "Aminoglucósidos",
+                "cmi": 32.0,
+                "interpretacion": "Resistente"
+            },
+            {
+                "id_antibiograma": 4,
+                "id_muestra": 1,
+                "antibiotico": "Ceftriaxona",
+                "familia": "Cefalosporinas",
+                "cmi": 16.0,
+                "interpretacion": "Resistente"
+            },
+            {
+                "id_antibiograma": 5,
+                "id_muestra": 2,
+                "antibiotico": "Nitrofurantoina",
+                "familia": "Nitrofuranos",
+                "cmi": 0.5,
+                "interpretacion": "Sensible"
+            },
+            {
+                "id_antibiograma": 6,
+                "id_muestra": 2,
+                "antibiotico": "Ampicilina",
+                "familia": "Penicilinas",
+                "cmi": 2.0,
+                "interpretacion": "Intermedio"
+            },
+            {
+                "id_antibiograma": 7,
+                "id_muestra": 3,
+                "antibiotico": "Vancomicina",
+                "familia": "Glucopéptidos",
+                "cmi": 0.5,
+                "interpretacion": "Sensible"
+            },
+            {
+                "id_antibiograma": 8,
+                "id_muestra": 3,
+                "antibiotico": "Oxacilina",
+                "familia": "Penicilinas",
+                "cmi": 8.0,
+                "interpretacion": "Resistente"
+            },
+            {
+                "id_antibiograma": 9,
+                "id_muestra": 4,
+                "antibiotico": "Cefepime",
+                "familia": "Cefalosporinas",
+                "cmi": 1.0,
+                "interpretacion": "Sensible"
+            },
+            {
+                "id_antibiograma": 10,
+                "id_muestra": 4,
+                "antibiotico": "Gentamicina",
+                "familia": "Aminoglucósidos",
+                "cmi": 0.5,
+                "interpretacion": "Sensible"
+            }
+        ]
+    },
+    "mongodb": {
+        "notas_microbiologia": [
+            {
+                "_id": "6b0cff2e2beb1e55f3f93bec",
+                "id_nota": 1,
+                "id_muestra": 1,
+                "observaciones": "Colonias mucoides grandes",
+                "color": "Rosado",
+                "hemolisis": "Gamma",
+                "borde": "Entero",
+                "olor": "Fermentado",
+                "condiciones_incubacion": "37 C, Aerobio, 24h",
+                "alerta_epidemiologica": "Alerta MDR - UCI"
+            },
+            {
+                "_id": "6b0cff2f2beb1e55f3f93bee",
+                "id_nota": 2,
+                "id_muestra": 2,
+                "observaciones": "Colonias circulares planas",
+                "color": "Blanco",
+                "hemolisis": "Beta",
+                "borde": "Liso",
+                "olor": "Característico",
+                "condiciones_incubacion": "37 C, Aerobio, 18h",
+                "alerta_epidemiologica": "Ninguna"
+            },
+            {
+                "_id": "6b0cff302beb1e55f3f93bf0",
+                "id_nota": 3,
+                "id_muestra": 3,
+                "observaciones": "Colonias doradas brillantes",
+                "color": "Amarillo dorado",
+                "hemolisis": "Beta",
+                "borde": "Entero",
+                "olor": "Suave",
+                "condiciones_incubacion": "37 C, Aerobio, 24h",
+                "alerta_epidemiologica": "Vigilancia MRSA"
+            }
+        ],
+        "archivos_adjuntos": [
+            {
+                "_id": "6b0cff312beb1e55f3f93bf2",
+                "id_archivo": 1,
+                "id_muestra": 1,
+                "tipo_archivo": "Tinción Gram",
+                "ruta_local": "evidencias/gram_klebsiella_01.png",
+                "metadatos": "1920x1080, 100x, Bacilos Gram negativos"
+            },
+            {
+                "_id": "6b0cff322beb1e55f3f93bf4",
+                "id_archivo": 2,
+                "id_muestra": 2,
+                "tipo_archivo": "Placa Petri",
+                "ruta_local": "evidencias/agar_macconkey_02.png",
+                "metadatos": "1280x720, Agar MacConkey"
+            },
+            {
+                "_id": "6b0cff332beb1e55f3f93bf6",
+                "id_archivo": 3,
+                "id_muestra": 3,
+                "tipo_archivo": "MALDI-TOF",
+                "ruta_local": "evidencias/espectro_staph_03.png",
+                "metadatos": "Score 2.35, Identificación confirmada"
+            }
+        ],
+        "telemetria_incubadora": [
+            {
+                "_id": "6b0cff332beb1e55f3f93bf8",
+                "id_telemetria": 1,
+                "id_muestra": 1,
+                "temperatura": 37.0,
+                "co2": 5.0,
+                "humedad": 85.0,
+                "horas_incubacion": 12
+            },
+            {
+                "_id": "6b0cff342beb1e55f3f93bfa",
+                "id_telemetria": 2,
+                "id_muestra": 2,
+                "temperatura": 36.8,
+                "co2": 5.0,
+                "humedad": 82.0,
+                "horas_incubacion": 24
+            },
+            {
+                "_id": "6b0cff352beb1e55f3f93bfc",
+                "id_telemetria": 3,
+                "id_muestra": 3,
+                "temperatura": 38.5,
+                "co2": 5.2,
+                "humedad": 88.0,
+                "horas_incubacion": 48
+            }
+        ]
+    }
+}

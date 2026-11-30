@@ -1,0 +1,26 @@
+============================================================
+        UMBRELLA CORPS | INFORME CLÍNICO         
+============================================================
+Fecha de generación: 2026-11-29 23:51:34
+
+DATOS DEL PACIENTE
+  ID:       1
+  Nombre:   Carlos Mendoza
+  Edad:     64 años
+  Servicio: UCI
+------------------------------------------------------------
+
+MUESTRA #1 | Tipo: Sangre/Hemocultivo | Fecha: 2026-11-20
+Microorganismo: Klebsiella pneumoniae | Tinción de Gram: Negativo
+  Antibiogramas (CMI):
+-Meropenem (Carbapenémicos): CMI = 16.0 ug/mL - Resistente
+-Ciprofloxacina (Fluoroquinolonas): CMI = 8.0 ug/mL - Resistente
+-Amikacina (Aminoglucósidos): CMI = 32.0 ug/mL - Resistente
+-Ceftriaxona (Cefalosporinas): CMI = 16.0 ug/mL - Resistente
+  Notas Microscópicas (MongoDB):
+    - Obs: Colonias mucoides grandes | Color: Rosado | Hemólisis: Gamma | Alerta: Alerta MDR - UCI
+  Telemetría de Incubadora (MongoDB):
+    - Temp: 37.0 °C | CO2: 5.0% | Humedad: 85.0% | Horas: 12h
+  Archivos Adjuntos (MongoDB):
+    - Tinción Gram: evidencias/gram_klebsiella_01.png (1920x1080, 100x, Bacilos Gram negativos)
+------------------------------------------------------------

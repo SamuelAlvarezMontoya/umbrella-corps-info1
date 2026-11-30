@@ -3,6 +3,8 @@
 from validaciones import *
 from conexion_mysql import *
 from conexion_mongo import *
+from analisis import *
+from archivos_reportes import *
 
 
 def seleccionar_servicio():
@@ -455,13 +457,13 @@ def gestionar_telemetria():
 
 
 def mostrar_menu_bacteriologo():
-    """Menú principal del Bacteriólogo/Analista de Umbrella Corps (SIGT-LAB)
-    Permite acceder a los submenús CRUD de MySQL (pacientes, muestras, antibiogramas)
-    y MongoDB (notas microscópicas, archivos adjuntos y telemetría de incubadoras)
+    """
+    Menú principal del Bacteriólogo/Analista de Umbrella Corps (SIGT-LAB).
     Variables:
-        opcion (int): Opción seleccionada por el bacteriólogo (1-7)
-    Retorno:
-        None"""
+        opcion (int): Opción seleccionada por el bacteriólogo (1-9).
+    Retorna:
+        None
+    """
     while True:
         try:
             print("\nMENÚ BACTERIÓLOGO - UMBRELLA CORPS\n")
@@ -471,9 +473,11 @@ def mostrar_menu_bacteriologo():
             print("4. Gestionar Notas Microscópicas (MongoDB)")
             print("5. Gestionar Fotos y Archivos Adjuntos (MongoDB)")
             print("6. Gestionar Telemetría de Incubadoras (MongoDB)")
-            print("7. Cerrar sesión")
+            print("7. Análisis Epidemiológico y Alertas MDR")
+            print("8. Archivos y Reportes (CSV / TXT / JSON / XML)")
+            print("9. Cerrar sesión")
 
-            opcion = pedir_entero("Selecciona una opción (1-7): ")
+            opcion = pedir_entero("Selecciona una opción (1-9): ")
 
             if opcion == 1:
                 gestionar_pacientes()
@@ -488,9 +492,13 @@ def mostrar_menu_bacteriologo():
             elif opcion == 6:
                 gestionar_telemetria()
             elif opcion == 7:
+                mostrar_menu_analisis()
+            elif opcion == 8:
+                mostrar_menu_reportes()
+            elif opcion == 9:
                 print("Cerrando sesión del Bacteriólogo...")
                 break
             else:
-                print("Opción incorrecta. Elige un número entre 1 y 7")
+                print("Opción incorrecta. Elige un número entre 1 y 9.")
         except Exception as error:
             print("Ocurrió un error en el menú del bacteriólogo:", error)
