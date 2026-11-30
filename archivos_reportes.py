@@ -218,17 +218,61 @@ def exportar_respaldo_json():
     print(f"\nRespaldo JSON guardado correctamente: '{nombre_archivo}'")
     return nombre_archivo
 
+def exportar_orden_xml():
+    """Solicita el ID de una muestra y guarda sus datos junto con los del paciente en 'orden_laboratorio.xml'"""
+    muestras = ver_muestras()
+    pacientes = ver_pacientes()
+
+    if len(muestras) == 0:
+        print("No hay muestras registradas en MySQL")
+        return None
+
+    id_muestra = pedir_entero("Ingresa el ID de la muestra para exportar la orden XML: ")
+    muestra = buscar_muestra(id_muestra, muestras)
+
+    if not muestra:
+        print(f"Error: No se encontró ninguna muestra con ID {id_muestra}")
+        return None
+
+    paciente = buscar_paciente(muestra[1], pacientes)
+    if paciente:
+        nombre_pac = paciente[1]
+        servicio = paciente[3]
+    else:
+        nombre_pac = "Desconocido"
+        servicio = "Desconocido"
+
+    nombre_archivo = "orden_laboratorio.xml"
+    with open(nombre_archivo, "w", encoding="utf-8") as f:
+        f.write('<?xml version="1.0" encoding="UTF-8"?>\n')
+        f.write("<orden_laboratorio>\n")
+        f.write(f"    <id_muestra>{muestra[0]}</id_muestra>\n")
+        f.write(f"    <paciente>{nombre_pac}</paciente>\n")
+        f.write(f"    <servicio>{servicio}</servicio>\n")
+        f.write(f"    <tipo_muestra>{muestra[2]}</tipo_muestra>\n")
+        f.write(f"    <microorganismo>{muestra[3]}</microorganismo>\n")
+        f.write(f"    <tincion_gram>{muestra[4]}</tincion_gram>\n")
+        f.write("</orden_laboratorio>\n")
+
+    print(f"\nOrden de laboratorio XML generada correctamente: '{nombre_archivo}'")
+    return nombre_archivo
+
 
 def leer_archivo_reporte():
-    """Lista los archivos de reportes disponibles (.txt, .csv, .json) en la carpeta
-    actual y muestra en consola el contenido del archivo elegido"""
+    """Lista los archivos de reportes disponibles (.txt, .csv, .json, .xml) en la
+    carpeta actual"""
     disponibles = []
     for archivo in os.listdir("."):
-        if archivo.endswith(".txt") or archivo.endswith(".csv") or archivo.endswith(".json"):
+        if (
+            archivo.endswith(".txt")
+            or archivo.endswith(".csv")
+            or archivo.endswith(".json")
+            or archivo.endswith(".xml")
+        ):
             disponibles.append(archivo)
 
     if len(disponibles) == 0:
-        print("No hay archivos de reporte (.txt, .csv, .json) en la carpeta actual")
+        print("No hay archivos de reporte (.txt, .csv, .json, .xml) en la carpeta actual")
         return
 
     print("\nArchivos de reporte disponibles:")
@@ -251,17 +295,18 @@ def leer_archivo_reporte():
 
 
 def mostrar_menu_reportes():
-    """Menú principal del módulo de Archivos y Reportes (SIGT-LAB)"""
+    """Menú principal del módulo de Archivos y Reportes"""
     while True:
         try:
             print("\nMENÚ DE ARCHIVOS Y REPORTES - UMBRELLA CORPS\n")
             print("1. Exportar reporte epidemiológico consolidado (CSV)")
             print("2. Generar informe clínico por paciente (TXT)")
             print("3. Exportar respaldo completo de bases de datos (JSON)")
-            print("4. Leer un archivo de reporte generado (TXT / CSV / JSON)")
-            print("5. Volver / Salir")
+            print("4. Exportar orden de laboratorio (XML)")
+            print("5. Leer un archivo de reporte generado (TXT / CSV / JSON / XML)")
+            print("6. Volver / Salir")
 
-            opcion = pedir_entero("Selecciona una opción (1-5): ")
+            opcion = pedir_entero("Selecciona una opción (1-6): ")
 
             if opcion == 1:
                 exportar_reporte_csv()
@@ -270,11 +315,13 @@ def mostrar_menu_reportes():
             elif opcion == 3:
                 exportar_respaldo_json()
             elif opcion == 4:
-                leer_archivo_reporte()
+                exportar_orden_xml()
             elif opcion == 5:
+                leer_archivo_reporte()
+            elif opcion == 6:
                 print("Saliendo del módulo de archivos y reportes")
                 break
             else:
-                print("Opción incorrecta. Elige un número entre 1 y 5")
+                print("Opción incorrecta. Elige un número entre 1 y 6")
         except Exception as error:
             print("Ocurrió un error en el módulo de reportes:", error)
